@@ -1,0 +1,1674 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guerra Consórcios — Simule, compare e decida com segurança</title>
+  <meta name="description" content="Faça essa conta antes de fechar o seu financiamento Pré-análise rápida por parcela ou entrada e proposta no WhatsApp." />
+
+  <style>
+    :root{
+      --bg: #FFFFFF;
+      --text: #0F0F0F;
+      --accent: #F4C14F;
+
+      --muted: rgba(15,15,15,.65);
+      --line: rgba(15,15,15,.12);
+      --card: rgba(255,255,255,.9);
+      --shadow: 0 18px 60px rgba(15,15,15,.12);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+
+      --max: 1100px;
+      --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    button{ font-family: inherit; }
+
+    .container{
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* NAV */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+    }
+    .brand{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .logo{
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(244,193,79,.95), rgba(244,193,79,.55));
+      box-shadow: 0 8px 24px rgba(244,193,79,.35);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    .brand small{
+      display:block;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0;
+      margin-top: 2px;
+      font-size: 12px;
+    }
+
+    .nav-actions{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.9);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(15,15,15,.08);
+      background: rgba(255,255,255,1);
+    }
+
+    .pill.primary{
+      background: var(--accent);
+      border-color: rgba(15,15,15,.18);
+      box-shadow: 0 16px 36px rgba(244,193,79,.35);
+    }
+
+    /* HERO */
+    .hero{
+      padding: 0;
+    }
+
+    .hero-bg{
+      position: relative;
+      width: 100%;
+      border-radius: 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      min-height: 560px;
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(244,193,79,.22), transparent 55%),
+        radial-gradient(900px 600px at 85% 30%, rgba(15,15,15,.22), transparent 60%),
+        linear-gradient(180deg, rgba(15,15,15,.10), rgba(15,15,15,.35));
+    }
+
+    .hero-bg::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        url("https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=2400&q=80")
+        center/cover no-repeat;
+      filter: saturate(0.95) contrast(1.05);
+      opacity: .75;
+      transform: scale(1.03);
+    }
+
+    .hero-overlay{
+      position:absolute;
+      inset:0;
+      background: linear-gradient(90deg, rgba(15,15,15,.58), rgba(15,15,15,.15) 60%, rgba(15,15,15,.05));
+    }
+
+    .hero-content{
+      position: relative;
+      padding: 54px 0;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: center;
+      min-height: 560px;
+    }
+
+    .hero-card{
+      width: min(600px, 100%);
+      justify-self: end;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.20);
+      border-radius: var(--radius-xl);
+      backdrop-filter: blur(18px);
+      padding: 28px;
+      box-shadow: 0 18px 60px rgba(15,15,15,.22);
+    }
+
+    .hero-side{
+      justify-self: end;
+      width: min(420px, 100%);
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: var(--radius-xl);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 60px rgba(15,15,15,.22);
+      overflow: hidden;
+    }
+
+    .hero-side-top{
+      padding: 14px 14px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.18);
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-side-tabs{
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-tab{
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.10);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease;
+    }
+
+    .hero-tab.active{
+      background: var(--accent);
+      color: var(--text);
+      border-color: rgba(15,15,15,.18);
+    }
+
+    .hero-side-body{
+      padding: 14px;
+      color: #fff;
+    }
+
+    .hero-side-title{
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      font-size: 15px;
+      margin: 2px 0 6px;
+    }
+
+    .hero-side-desc{
+      color: rgba(255,255,255,.80);
+      font-size: 13px;
+      line-height: 1.45;
+      margin: 0 0 12px;
+    }
+
+    .hero-mini-form{
+      display:grid;
+      gap: 10px;
+    }
+
+    .hero-mini-form input{
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(255,255,255,.25);
+    }
+
+    .hero-mini-actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .hero-mini-actions .btn-dark{
+      border-color: rgba(255,255,255,.22);
+      background: rgba(255,255,255,.10);
+      color: #fff;
+    }
+
+    .hero-mini-actions .btn-dark.primary{
+      background: var(--accent);
+      color: var(--text);
+      border-color: rgba(15,15,15,.18);
+    }
+
+    .kicker{
+      font-size: 12px;
+      letter-spacing: .14em;
+      font-weight: 700;
+      color: rgba(255,255,255,.78);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1{
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+
+    .sub{
+      margin: 0 0 18px;
+      color: rgba(255,255,255,.82);
+      font-size: 15px;
+      line-height: 1.55;
+      max-width: 54ch;
+    }
+
+    .hero-ctas{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn{
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.10);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(15,15,15,.20);
+      background: rgba(255,255,255,.14);
+    }
+
+    .btn.primary{
+      background: var(--accent);
+      color: var(--text);
+      border-color: rgba(15,15,15,.18);
+      box-shadow: 0 16px 40px rgba(244,193,79,.35);
+    }
+
+    .note{
+      margin-top: 10px;
+      font-size: 12px;
+      color: rgba(255,255,255,.70);
+    }
+
+    /* SECTIONS */
+    section{
+      padding: 34px 0;
+    }
+
+    .section-head{
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    h2{
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+
+    .p{
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 70ch;
+      font-size: 15px;
+    }
+
+    .card{
+      background: rgba(255,255,255,.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 18px 60px rgba(15,15,15,.06);
+      padding: 18px;
+    }
+
+    .sim-grid{
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sim-actions{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn-dark{
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn-dark:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(15,15,15,.08);
+    }
+    .btn-dark.primary{
+      background: var(--accent);
+      border-color: rgba(15,15,15,.18);
+    }
+
+    .mini{
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .type-pill{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      font-weight: 700;
+    }
+
+    .type-row{
+      display:flex;
+      gap:10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    /* Offers */
+    .offers{
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+    }
+    .offer{
+      min-width: 260px;
+      scroll-snap-align: start;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 18px 60px rgba(15,15,15,.06);
+    }
+    .offer img{
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+    }
+    .offer-body{
+      padding: 14px;
+    }
+    .offer-title{
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 2px 0 8px;
+    }
+    .chips{
+      display:flex;
+      gap:8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .chip{
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(15,15,15,.03);
+      color: rgba(15,15,15,.85);
+    }
+    .price{
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin: 0 0 10px;
+    }
+
+    /* Reviews */
+    .reviews{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+    }
+    .review{
+      min-width: 320px;
+      scroll-snap-align: start;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: #fff;
+      box-shadow: 0 18px 60px rgba(15,15,15,.06);
+      padding: 16px;
+    }
+    .review-top{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .avatar{
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(15,15,15,.08);
+      display:grid;
+      place-items:center;
+      font-weight: 900;
+    }
+    .stars{
+      letter-spacing: 1px;
+      font-size: 14px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,15,15,.12);
+      background: rgba(15,15,15,.03);
+      font-weight: 800;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    /* Tools */
+    .tool-list{
+      display: grid;
+      gap: 12px;
+    }
+    .tool{
+      display:flex;
+      align-items:flex-start;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: #fff;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .tool:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 18px 60px rgba(15,15,15,.06);
+    }
+    .tool-ico{
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: rgba(244,193,79,.30);
+      display:grid;
+      place-items:center;
+      font-weight: 900;
+    }
+    .tool b{ display:block; }
+    .tool span{ color: var(--muted); font-size: 14px; }
+
+    /* Feature cards */
+    .features{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .feature{
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      background: #fff;
+      box-shadow: 0 18px 60px rgba(15,15,15,.04);
+    }
+    .feature h3{
+      margin: 0 0 6px;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .feature p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer{
+      padding: 30px 0 40px;
+      border-top: 1px solid var(--line);
+      background: rgba(15,15,15,.02);
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .foot-title{
+      font-weight: 900;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .foot-p{
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0;
+      font-size: 14px;
+    }
+    .foot-links a{
+      display:block;
+      padding: 4px 0;
+      color: rgba(15,15,15,.85);
+      font-weight: 650;
+      font-size: 14px;
+    }
+    .copyright{
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* MODAL */
+    .modal-backdrop{
+      position: fixed;
+      inset: 0;
+      background: rgba(15,15,15,.55);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal{
+      width: min(860px, 100%);
+      border-radius: var(--radius-xl);
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(255,255,255,.35);
+      box-shadow: 0 30px 100px rgba(15,15,15,.35);
+      overflow: hidden;
+    }
+    .modal-header{
+      padding: 16px 18px;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.65);
+    }
+    .modal-header .meta{
+      display:flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .modal-header .meta small{
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+    .modal-header .meta b{
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .xbtn{
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .modal-body{
+      padding: 18px;
+    }
+
+    .step-top{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .backlink{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 750;
+      font-size: 13px;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,15,15,.12);
+      background: rgba(15,15,15,.03);
+      font-weight: 800;
+      font-size: 12px;
+      color: rgba(15,15,15,.85);
+    }
+
+    .step-title{
+      margin: 0 0 6px;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+    }
+    .step-desc{
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .choice{
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+      text-align: center;
+      font-weight: 900;
+    }
+    .choice:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 18px 60px rgba(15,15,15,.08);
+    }
+    .choice .emoji{
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+    .choice.active{
+      border-color: rgba(244,193,79,.85);
+      box-shadow: 0 18px 60px rgba(244,193,79,.25);
+    }
+
+    .field{
+      display:grid;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    label{
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    input{
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 16px;
+      outline: none;
+    }
+    input:focus{
+      border-color: rgba(244,193,79,.95);
+      box-shadow: 0 0 0 4px rgba(244,193,79,.25);
+    }
+
+    .toggle{
+      display:flex;
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+    .toggle button{
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .toggle button.active{
+      background: rgba(15,15,15,.06);
+      border-color: rgba(15,15,15,.16);
+    }
+
+    .options{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .opt{
+      padding: 12px 10px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      text-align: center;
+      font-weight: 900;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .opt small{
+      display:block;
+      margin-top: 4px;
+      font-weight: 800;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .opt.active{
+      border-color: rgba(244,193,79,.85);
+      box-shadow: 0 18px 60px rgba(244,193,79,.22);
+    }
+
+    .modal-footer{
+      padding: 16px 18px;
+      border-top: 1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(255,255,255,.65);
+    }
+    .foot-left{
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .foot-right{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .cta{
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 900;
+    }
+    .cta.primary{
+      background: var(--accent);
+      border-color: rgba(15,15,15,.18);
+    }
+
+    .success{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,15,15,.12);
+      background: rgba(15,15,15,.03);
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-content{ grid-template-columns: 1fr; }
+      .sim-grid{ grid-template-columns: 1fr; }
+      .features{ grid-template-columns: 1fr; }
+      .footer-grid{ grid-template-columns: 1fr; }
+      .grid-3{ grid-template-columns: 1fr; }
+      .options{ grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo">G</div>
+        <div>
+          Guerra Consórcios
+          <small>Simulação premium no mobile</small>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a class="pill" href="#contato">WhatsApp</a>
+        <button class="pill primary" id="openSim1">Simular agora</button>
+        <a class="pill" href="#ferramentas">Ferramentas úteis</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="hero">
+    <div class="hero-bg">
+      <div class="container">
+        <div class="hero-overlay"></div>
+
+        
+        <div class="hero-content">
+          <div>
+            <div class="kicker">GUERRA CONSÓRCIOS</div>
+            <h1>Faça essa conta antes de fechar o seu financiamento</h1>
+            <p class="sub">
+              Faça uma simulação em 30s e receba em seu WhatsApp a opção mais econômica para trocar de carro
+            </p>
+
+            <div class="hero-ctas">
+              <button class="btn primary" id="openSim2" type="button">Simular agora</button>
+              <a class="btn" href="#contato">Tirar dúvida no WhatsApp</a>
+            </div>
+
+            <div class="note">Leva menos de 1 minuto. Sem compromisso.</div>
+          </div>
+
+          <div class="hero-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <div style="font-weight:900;color:#fff;letter-spacing:-0.02em;font-size:16px;">Simulação rápida</div>
+              <span class="tag" style="border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.10);color:#fff;">30s</span>
+            </div>
+
+            <div style="margin-top:10px;color:rgba(255,255,255,.80);font-size:13px;line-height:1.45;">
+              Arraste para escolher o valor do crédito e clique em <b>Simular agora</b>.
+            </div>
+
+            <div style="margin-top:14px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="font-weight:900;color:#fff;">Valor do crédito</div>
+                <div style="font-weight:900;color:#fff;" id="heroCreditValue">R$ 120.000</div>
+              </div>
+
+              <input id="heroCreditSlider" type="range" min="30000" max="250000" step="5000" value="120000"
+                style="width:100%;margin-top:10px;accent-color: var(--accent);" />
+              <div style="display:flex;justify-content:space-between;margin-top:6px;color:rgba(255,255,255,.70);font-size:12px;font-weight:800;">
+                <span>30k</span><span>250k</span>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn primary" type="button" onclick="window.openSimFromHero()">Simular agora</button>
+              <a class="btn" href="#simulador">Ver detalhes</a>
+            </div>
+
+            <div class="note" style="margin-top:10px;color:rgba(255,255,255,.72);">
+              🎁 Brinde: termômetro de lance no WhatsApp
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- SIMULADOR RÁPIDO -->
+  <section id="simulador">
+    <div class="container">
+      <div class="sim-grid">
+        <div>
+          <div class="section-head">
+            <div>
+              <h2>Simulador rápido</h2>
+              <p class="p">
+                Escolha o tipo (🚗 veículo, 🏠 imóvel ou 🏍️ moto) e simule por <b>entrada</b> ou <b>parcela</b>.
+                Sem fricção, direto no mobile.
+              </p>
+            </div>
+          </div>
+
+          <div class="sim-actions">
+            <button class="btn-dark primary" id="openSim3">Simular agora</button>
+            <a class="btn-dark" href="#contato">Falar no WhatsApp</a>
+          </div>
+
+          <div class="mini">
+            * Estimativas para pré-análise. Ajuste final depende do grupo e condições comerciais.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="type-row">
+            <span class="type-pill">🚗 Veículo</span>
+            <span class="type-pill">🏠 Imóvel</span>
+            <span class="type-pill">🏍️ Moto</span>
+          </div>
+          <div style="margin-top:10px;color:var(--muted);font-weight:700;">
+            Entrada ou Parcela
+          </div>
+          <div style="margin-top:10px;font-size:13px;color:var(--muted);line-height:1.5;">
+            Faça uma pré-simulação e receba no WhatsApp uma proposta rápida com o termômetro de lance.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTAS -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Exemplos de ofertas que a gente monta no dia a dia</h2>
+          <p class="p">
+            A ideia aqui é só você ter referência rápida. O ideal é rodar o <b>termômetro de lance</b> com o seu perfil.
+          </p>
+        </div>
+      </div>
+
+      <div class="offers">
+        <div class="offer">
+          <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=1200&q=80" alt="Carro 1">
+          <div class="offer-body">
+            <div class="offer-title">Fiat Strada</div>
+            <div class="chips">
+              <span class="chip">Entrada 50%</span>
+              <span class="chip">Parcelas a partir de</span>
+            </div>
+            <div class="price">R$ 990,00</div>
+            <button class="btn-dark primary" id="openSimOffer1">Simular agora</button>
+          </div>
+        </div>
+
+        <div class="offer">
+          <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1d?auto=format&fit=crop&w=1200&q=80" alt="Carro 2">
+          <div class="offer-body">
+            <div class="offer-title">VW Polo</div>
+            <div class="chips">
+              <span class="chip">Entrada 50%</span>
+              <span class="chip">Parcelas a partir de</span>
+            </div>
+            <div class="price">R$ 1.250,00</div>
+            <button class="btn-dark primary" id="openSimOffer2">Simular agora</button>
+          </div>
+        </div>
+
+        <div class="offer">
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80" alt="Carro 3">
+          <div class="offer-body">
+            <div class="offer-title">Fiat Argo</div>
+            <div class="chips">
+              <span class="chip">Entrada 50%</span>
+              <span class="chip">Parcelas a partir de</span>
+            </div>
+            <div class="price">R$ 1.150,00</div>
+            <button class="btn-dark primary" id="openSimOffer3">Simular agora</button>
+          </div>
+        </div>
+
+        <div class="offer">
+          <img src="https://images.unsplash.com/photo-1616788494672-ec7ca25f65c9?auto=format&fit=crop&w=1200&q=80" alt="Carro 4">
+          <div class="offer-body">
+            <div class="offer-title">VW T-Cross</div>
+            <div class="chips">
+              <span class="chip">Entrada 50%</span>
+              <span class="chip">Parcelas a partir de</span>
+            </div>
+            <div class="price">R$ 1.650,00</div>
+            <button class="btn-dark primary" id="openSimOffer4">Simular agora</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn-dark" href="#ferramentas">Ver ferramentas úteis</a>
+        <a class="btn-dark" href="#contato">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Avaliações ⭐</h2>
+          <p class="p">O que clientes contam sobre o atendimento e a jornada até a proposta.</p>
+        </div>
+      </div>
+
+      <div class="reviews">
+        <div class="review">
+          <div class="review-top">
+            <div class="avatar">M</div>
+            <div>
+              <div style="font-weight:900;">Mariana S.</div>
+              <div style="color:var(--muted);font-size:13px;">Brasília • Atendimento rápido</div>
+            </div>
+          </div>
+          <div class="stars">★★★★★</div>
+          <p class="p" style="margin-top:10px;">
+            “Me explicaram o cenário com clareza e o termômetro de lance ajudou a decidir rápido.”
+          </p>
+          <div class="badge">5,0 • Excelente</div>
+        </div>
+
+        <div class="review">
+          <div class="review-top">
+            <div class="avatar">R</div>
+            <div>
+              <div style="font-weight:900;">Rafael P.</div>
+              <div style="color:var(--muted);font-size:13px;">Proposta objetiva</div>
+            </div>
+          </div>
+          <div class="stars">★★★★★</div>
+          <p class="p" style="margin-top:10px;">
+            “Gostei porque foi direto ao ponto: parcelamento e entrada com opções reais.”
+          </p>
+          <div class="badge">5,0 • Excelente</div>
+        </div>
+
+        <div class="review">
+          <div class="review-top">
+            <div class="avatar">C</div>
+            <div>
+              <div style="font-weight:900;">Camila R.</div>
+              <div style="color:var(--muted);font-size:13px;">Sem enrolação</div>
+            </div>
+          </div>
+          <div class="stars">★★★★★</div>
+          <p class="p" style="margin-top:10px;">
+            “Simulei em 1 minuto e já fui atendida no WhatsApp. Muito prático.”
+          </p>
+          <div class="badge">5,0 • Excelente</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FERRAMENTAS -->
+  <section id="ferramentas">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Ferramentas úteis</h2>
+          <p class="p">Para tomada de decisão: cotação, comparação e avaliação de financiamento.</p>
+        </div>
+      </div>
+
+      <div class="tool-list">
+        <div class="tool">
+          <div class="tool-ico">📌</div>
+          <div>
+            <b>Motor de cotação</b>
+            <span>Combina grupos e cotas por score.</span>
+          </div>
+        </div>
+
+        <div class="tool">
+          <div class="tool-ico">⚖️</div>
+          <div>
+            <b>Consórcio × Financiamento</b>
+            <span>Compare custo efetivo e fluxo de caixa.</span>
+          </div>
+        </div>
+
+        <div class="tool">
+          <div class="tool-ico">✅</div>
+          <div>
+            <b>Avaliar financiamento</b>
+            <span>Descubra se a parcela e o CET fazem sentido.</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn-dark primary" id="openSim4">Simular agora</button>
+        <a class="btn-dark" href="#contato">Tirar dúvidas no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <div class="container">
+      <div class="features">
+        <div class="feature">
+          <h3>Mobile first</h3>
+          <p>Layout e interações pensados para telas pequenas (90% dos acessos).</p>
+        </div>
+        <div class="feature">
+          <h3>Explicável</h3>
+          <p>Mostra “por que” a sugestão apareceu — para virar proposta mais rápido.</p>
+        </div>
+        <div class="feature">
+          <h3>Pronto pra evoluir</h3>
+          <p>Feito pra receber limites (teto de parcela, cotas por grupo, etc.) sem retrabalho.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contato">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="foot-title">Guerra Consórcios</div>
+          <p class="foot-p">
+            Simulações e ferramentas para propostas mais rápidas — com experiência premium no mobile.
+          </p>
+        </div>
+
+        <div>
+          <div class="foot-title">Contato</div>
+          <p class="foot-p">
+            +55 (61) 99999-9999 (WhatsApp)<br/>
+            atendimento@guerraconsorcios.com.br<br/>
+            Brasília - DF / Salvador - BA
+          </p>
+        </div>
+
+        <div class="foot-links">
+          <div class="foot-title">Ferramentas</div>
+          <a href="#ferramentas">Motor de cotação</a>
+          <a href="#ferramentas">Consórcio × Financiamento</a>
+          <a href="#ferramentas">Avaliar financiamento</a>
+          <a href="#contato">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © Guerra Consórcios. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Simulador de Consórcio">
+      <div class="modal-header">
+        <div class="meta">
+          <small>Simulação rápida</small>
+          <b>Simulador de Consórcio</b>
+        </div>
+        <button class="xbtn" id="closeModal" aria-label="Fechar">×</button>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <!-- Conteúdo dinâmico via JS -->
+      </div>
+
+      <div class="modal-footer">
+        <div class="foot-left" id="modalHint">
+          Leva menos de 1 minuto. Você pode fechar quando quiser.
+        </div>
+        <div class="foot-right">
+          <button class="cta" id="secondaryAction">Fechar</button>
+          <button class="cta primary" id="primaryAction">Continuar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ======= CONFIG =======
+    // Troque aqui pelo WhatsApp real (DDD + número, só dígitos)
+    const WHATSAPP_NUMBER = "5561999999999";
+
+    // Mensagem padrão que será aberta no WhatsApp
+    function buildWhatsappMessage(state){
+            const valor = state.creditValue ? `R$ ${state.creditValue}` : "não informado";
+      const modo = state.mode === "parcela" ? "Parcela" : "Entrada";
+      const escolha = state.choiceLabel || "não definido";
+      const nome = state.name ? `Nome: ${state.name}%0A` : "";
+
+      return `Oi! Fiz a simulação no site da Guerra.%0A%0A` +
+        `${nome}` +
+        `Valor do crédito: ${valor}%0A` +
+        `Preferência: ${modo}%0A` +
+        `Escolha: ${escolha}%0A%0A` +
+        `Quero receber a proposta mais econômica + o brinde do termômetro de lance.`;
+    }
+
+    // ======= STATE =======
+    const state = {
+      step: 1,
+      // tipo removido neste fluxo (foco em crédito -> parcela/entrada)
+      type: null,
+      typeLabel: null
+      creditValue: "",
+      mode: "parcela",    // parcela | entrada
+      choice: null,       // 72/60/48/36 OR sem/30/40/50
+      choiceLabel: null,
+      name: "",
+      phone: ""
+    };
+
+    // ======= DOM =======
+    const backdrop = document.getElementById("modalBackdrop");
+    const modalBody = document.getElementById("modalBody");
+    const primaryAction = document.getElementById("primaryAction");
+    const secondaryAction = document.getElementById("secondaryAction");
+    const modalHint = document.getElementById("modalHint");
+
+    function openModal(){
+      backdrop.style.display = "flex";
+      backdrop.setAttribute("aria-hidden", "false");
+      renderStep();
+    }
+    function closeModal(){
+      backdrop.style.display = "none";
+      backdrop.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    secondaryAction.addEventListener("click", closeModal);
+
+    // Open buttons
+    ["openSim1","openSim2","openSim3","openSim4","openSimOffer1","openSimOffer2","openSimOffer3","openSimOffer4"]
+      .forEach(id => {
+        const el = document.getElementById(id);
+        if(el) el.addEventListener("click", openModal);
+      });
+
+    // Close on backdrop click
+    backdrop.addEventListener("click", (e) => {
+      if(e.target === backdrop) closeModal();
+    });
+
+    // ======= HELPERS =======
+    function setPrimary(text, disabled=false){
+      primaryAction.textContent = text;
+      primaryAction.disabled = disabled;
+      primaryAction.style.opacity = disabled ? 0.6 : 1;
+      primaryAction.style.cursor = disabled ? "not-allowed" : "pointer";
+    }
+
+    function setSecondary(text){
+      secondaryAction.textContent = text;
+    }
+
+    function moneyMask(value){
+      // keep digits only
+      const digits = value.replace(/\D/g, "");
+      if(!digits) return "";
+      const number = (parseInt(digits,10) / 100).toFixed(2);
+      // pt-BR formatting
+      return number.replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function phoneMask(value){
+      const digits = value.replace(/\D/g, "").slice(0, 11);
+      const part1 = digits.slice(0,2);
+      const part2 = digits.slice(2,7);
+      const part3 = digits.slice(7,11);
+      if(digits.length <= 2) return digits;
+      if(digits.length <= 7) return `(${part1}) ${digits.slice(2)}`;
+      return `(${part1}) ${part2}-${part3}`;
+    }
+
+    
+    function renderStep(){
+      // Step 1: Valor do crédito
+      if(state.step === 1){
+        modalHint.textContent = "Informe o valor do crédito para começar sua simulação.";
+        setSecondary("Fechar");
+        setPrimary("Continuar", true);
+
+        modalBody.innerHTML = `
+          <h3 class="step-title">Qual é o valor do crédito?</h3>
+          <p class="step-desc">Digite o valor do bem. Em seguida você escolhe <b>parcela</b> ou <b>entrada</b>.</p>
+
+          <div class="field">
+            <label>Valor do crédito</label>
+            <input id="creditInput" inputmode="numeric" placeholder="R$ 0,00" value="${state.creditValue ? "R$ " + state.creditValue : ""}" />
+          </div>
+        `;
+
+        const input = document.getElementById("creditInput");
+        input.addEventListener("input", (e)=>{
+          const masked = moneyMask(e.target.value);
+          state.creditValue = masked;
+          e.target.value = masked ? "R$ " + masked : "";
+          setPrimary("Continuar", masked.length > 0 ? false : true);
+        });
+
+        primaryAction.onclick = () => {
+          if(!state.creditValue) return;
+          state.step = 2;
+          renderStep();
+        };
+      }
+
+      // Step 2: Escolher Parcela ou Entrada
+      if(state.step === 2){
+        modalHint.textContent = "Agora escolha se você quer simular por parcela ou por entrada.";
+        setSecondary("Voltar");
+        setPrimary("Continuar", true);
+
+        modalBody.innerHTML = `
+          <div class="step-top">
+            <span class="tag">Crédito: R$ ${state.creditValue}</span>
+          </div>
+
+          <h3 class="step-title">Você prefere parcela ou entrada?</h3>
+          <p class="step-desc">Selecione uma opção para eu montar seu cenário mais econômico.</p>
+
+          <div class="toggle">
+            <button id="modeParcela" class="${state.mode==='parcela'?'active':''}">Parcela</button>
+            <button id="modeEntrada" class="${state.mode==='entrada'?'active':''}">Entrada</button>
+          </div>
+        `;
+
+        secondaryAction.onclick = () => {
+          state.step = 1;
+          renderStep();
+        };
+
+        document.getElementById("modeParcela").onclick = () => {
+          state.mode = "parcela";
+          renderStep();
+        };
+        document.getElementById("modeEntrada").onclick = () => {
+          state.mode = "entrada";
+          renderStep();
+        };
+
+        setPrimary("Continuar", false);
+
+        primaryAction.onclick = () => {
+          state.step = (state.mode === "parcela") ? 3 : 4;
+          renderStep();
+        };
+      }
+
+      // Step 3: Opções de parcela
+      if(state.step === 3){
+        modalHint.textContent = "Escolha uma faixa de parcela para eu te enviar a proposta no WhatsApp.";
+        setSecondary("Voltar");
+        setPrimary("Continuar", true);
+
+        const opts = [
+          { key: "1900", label: "R$ 1.900" },
+          { key: "2500", label: "R$ 2.500" },
+          { key: "3000", label: "R$ 3.000" },
+          { key: "5000", label: "R$ 5.000" },
+        ];
+
+        modalBody.innerHTML = `
+          <div class="step-top">
+            <button class="backlink" id="goBack">← Voltar</button>
+            <span class="tag">Crédito: R$ ${state.creditValue}</span>
+          </div>
+
+          <h3 class="step-title">Escolha o valor da parcela</h3>
+          <p class="step-desc">Selecione uma faixa e eu monto o cenário mais econômico.</p>
+
+          <div class="options">
+            ${opts.map(o=>`
+              <div class="opt ${state.choice===o.key?'active':''}" data-key="${o.key}" data-label="${o.label}">
+                ${o.label}
+                <small>mensal</small>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        document.getElementById("goBack").onclick = () => {
+          state.step = 2;
+          renderStep();
+        };
+
+        modalBody.querySelectorAll(".opt").forEach(el=>{
+          el.addEventListener("click", ()=>{
+            state.choice = el.dataset.key;
+            state.choiceLabel = el.dataset.label;
+            modalBody.querySelectorAll(".opt").forEach(x=>x.classList.remove("active"));
+            el.classList.add("active");
+            setPrimary("Continuar", false);
+          });
+        });
+
+        primaryAction.onclick = () => {
+          if(!state.choice) return;
+          state.step = 5;
+          renderStep();
+        };
+      }
+
+      // Step 4: Opções de entrada
+      if(state.step === 4){
+        modalHint.textContent = "Escolha a entrada para eu te enviar a proposta no WhatsApp.";
+        setSecondary("Voltar");
+        setPrimary("Continuar", true);
+
+        const opts = [
+          { key: "25000", label: "R$ 25.000" },
+          { key: "50000", label: "R$ 50.000" },
+          { key: "60000", label: "R$ 60.000" },
+          { key: "80000", label: "R$ 80.000" },
+        ];
+
+        modalBody.innerHTML = `
+          <div class="step-top">
+            <button class="backlink" id="goBack">← Voltar</button>
+            <span class="tag">Crédito: R$ ${state.creditValue}</span>
+          </div>
+
+          <h3 class="step-title">Escolha o valor da entrada</h3>
+          <p class="step-desc">Selecione uma faixa e eu monto o cenário mais econômico.</p>
+
+          <div class="options">
+            ${opts.map(o=>`
+              <div class="opt ${state.choice===o.key?'active':''}" data-key="${o.key}" data-label="${o.label}">
+                ${o.label}
+                <small>entrada</small>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        document.getElementById("goBack").onclick = () => {
+          state.step = 2;
+          renderStep();
+        };
+
+        modalBody.querySelectorAll(".opt").forEach(el=>{
+          el.addEventListener("click", ()=>{
+            state.choice = el.dataset.key;
+            state.choiceLabel = el.dataset.label;
+            modalBody.querySelectorAll(".opt").forEach(x=>x.classList.remove("active"));
+            el.classList.add("active");
+            setPrimary("Continuar", false);
+          });
+        });
+
+        primaryAction.onclick = () => {
+          if(!state.choice) return;
+          state.step = 5;
+          renderStep();
+        };
+      }
+
+      // Step 5: Captura WhatsApp + Brinde
+      if(state.step === 5){
+        modalHint.textContent = "Ao enviar, você recebe a proposta e o brinde em alguns minutos.";
+        setSecondary("Voltar");
+        setPrimary("Enviar no WhatsApp", false);
+
+        modalBody.innerHTML = `
+          <div class="step-top">
+            <button class="backlink" id="goBack">← Voltar</button>
+            <span class="success">🎁 Brinde liberado</span>
+          </div>
+
+          <h3 class="step-title">Preencha seu WhatsApp e receba sua proposta</h3>
+          <p class="step-desc">
+            Preencha o seu WhatsApp para receber uma proposta rápida do cenário mais econômico e ganhe de <b>BRINDE</b> o <b>termômetro de lance</b>!
+          </p>
+
+          <div class="card" style="margin:14px 0;padding:16px;border-radius:24px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:900;letter-spacing:-0.02em;font-size:15px;">Exemplo do termômetro (visual)</div>
+                <div style="color:var(--muted);font-size:13px;line-height:1.45;margin-top:4px;">
+                  Você recebe no WhatsApp para entender suas chances e montar estratégia.
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="chip">BRINDE</span>
+                <span class="chip" style="background:rgba(244,193,79,.25);border-color:rgba(15,15,15,.10);">Termômetro</span>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;border:1px solid var(--line);border-radius:18px;background:#fff;padding:14px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="font-weight:900;">Termômetro de lance (estimativa)</div>
+                <div style="color:var(--muted);font-size:12px;font-weight:800;">Baixo → Alto</div>
+              </div>
+
+              <div style="margin-top:12px;height:14px;border-radius:999px;background:rgba(15,15,15,.06);overflow:hidden;border:1px solid var(--line);">
+                <div style="height:100%;width:72%;background:linear-gradient(90deg, rgba(244,193,79,.35), rgba(244,193,79,1));"></div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;margin-top:10px;color:var(--muted);font-size:12px;font-weight:800;">
+                <span>Conservador</span>
+                <span>Equilibrado</span>
+                <span>Agressivo</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Seu nome</label>
+            <input id="nameInput" placeholder="Ex: Gabriela" value="${state.name || ""}" />
+          </div>
+
+          <div class="field">
+            <label>WhatsApp</label>
+            <input id="phoneInput" inputmode="numeric" placeholder="(00) 00000-0000" value="${state.phone || ""}" />
+          </div>
+
+          <div class="badge" style="margin-top:8px;">
+            Final: você receberá a sua proposta + o brinde em alguns minutos.
+          </div>
+        `;
+
+        document.getElementById("goBack").onclick = () => {
+          state.step = (state.mode === "parcela") ? 3 : 4;
+          renderStep();
+        };
+
+        const nameInput = document.getElementById("nameInput");
+        const phoneInput = document.getElementById("phoneInput");
+
+        nameInput.addEventListener("input", (e)=> state.name = e.target.value);
+        phoneInput.addEventListener("input", (e)=>{
+          const masked = phoneMask(e.target.value);
+          state.phone = masked;
+          e.target.value = masked;
+        });
+
+        primaryAction.onclick = () => {
+          const msg = buildWhatsappMessage(state);
+          const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+          window.open(url, "_blank");
+          closeModal();
+        };
+      }
+    }
+
+    // ESC close
+    document.addEventListener("keydown", (e)=>{
+      if(e.key === "Escape") closeModal();
+    });
+  
+    
+    // Hero slider binding
+    const heroSlider = document.getElementById("heroCreditSlider");
+    const heroValue = document.getElementById("heroCreditValue");
+    const openHeroBtn = document.getElementById("openSimHero");
+
+    if(heroSlider && heroValue){
+      const formatBRL = (n)=> {
+        const v = Number(n || 0);
+        return "R$ " + v.toLocaleString("pt-BR");
+      };
+
+      heroValue.textContent = formatBRL(heroSlider.value);
+
+      heroSlider.addEventListener("input", ()=>{
+        heroValue.textContent = formatBRL(heroSlider.value);
+      });
+
+      if(openHeroBtn){
+        openHeroBtn.addEventListener("click", (e)=>{
+          e.preventDefault();
+          const v = Number(heroSlider.value);
+          state.creditValue = (v).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+          openModal();
+        });
+      }
+    }
+
+</script>
+</body>
+</html>
